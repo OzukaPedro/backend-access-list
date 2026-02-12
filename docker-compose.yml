@@ -1,0 +1,12 @@
+services:
+  api:
+    image: node:22-alpine
+    container_name: nest-api
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+    environment:
+      - CI=true
+    command: sh -c "corepack enable && corepack prepare pnpm@latest --activate && pnpm install && pnpm start:dev"
